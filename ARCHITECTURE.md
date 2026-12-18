@@ -64,7 +64,7 @@ nvim-plugin/
   - `validate(conf)` - Validate configuration object
   - `get()` - Retrieve current merged configuration
 - **Validation Rules:**
-  - `model` must be one of: `gpt-4.1-mini`, `gpt-4o`, `gpt-4-turbo`, `gpt-4`
+  - `model` must be a non-empty string; the name is passed to the server as it is
   - `maxIssues` must be a positive number
   - `maxProblems` must be a positive number
   - `cmd` must be a string

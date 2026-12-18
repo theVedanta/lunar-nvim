@@ -38,25 +38,11 @@ function M.validate(conf)
     return false
   end
 
-  -- Validate model
-  if conf.model then
-    local valid_models = {
-      "gpt-4.1-mini",
-    }
-    local model_valid = false
-    for _, m in ipairs(valid_models) do
-      if conf.model == m then
-        model_valid = true
-        break
-      end
-    end
-    if not model_valid then
-      vim.notify(
-        string.format("Invalid model: %s. Valid options: %s", conf.model, table.concat(valid_models, ", ")),
-        vim.log.levels.ERROR
-      )
-      return false
-    end
+  -- Validate model. Any model name is passed on; OpenAI rejects the ones it
+  -- does not know, and the server shows that as a diagnostic.
+  if conf.model ~= nil and (type(conf.model) ~= "string" or conf.model == "") then
+    vim.notify("model must be a non-empty string", vim.log.levels.ERROR)
+    return false
   end
 
   -- Validate maxIssues

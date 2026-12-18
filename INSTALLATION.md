@@ -200,14 +200,9 @@ source ~/.zshrc
    ```
    Then check `~/.cache/nvim/lsp.log`
 
-### Issue: "Invalid model" error
+### Issue: "model must be a non-empty string"
 
-Make sure you're using a valid model name:
-
-- `gpt-4.1-mini` (recommended - fast and cheap)
-- `gpt-4o` (high quality, higher cost)
-- `gpt-4-turbo` (balance of quality and cost)
-- `gpt-4` (legacy, not recommended)
+Pass the model name as text, for example `model = 'gpt-4.1-mini'`. Any OpenAI model name is accepted. If OpenAI does not know the model, the error shows up as a diagnostic on line 1 of the file.
 
 ## Getting Help
 

@@ -19,7 +19,7 @@ local DEFAULT_FILETYPES = {
   "java",
   "c",
   "cpp",
-  "csharp",
+  "cs",
   "ruby",
   "php",
   "kotlin",
@@ -29,7 +29,7 @@ local DEFAULT_FILETYPES = {
   "clojure",
   "elixir",
   "lua",
-  "shell",
+  "sh",
   "bash",
   "zsh",
   "r",
@@ -162,7 +162,7 @@ function M.on_attach(client, bufnr)
     underline = true,
     update_in_insert = false,
     severity_sort = true,
-  }, vim.diagnostic.get_namespace(client.name))
+  }, vim.lsp.diagnostic.get_namespace(client.id))
 
   -- Set up keymaps for this buffer
   util.setup_keymaps(bufnr, client)
